@@ -141,6 +141,64 @@
   .page-title{font-size:16px;font-weight:650;letter-spacing:.2px;margin:0}
   .spacer{flex:1}
 
+  /* ---------- SKU 详情页 ---------- */
+  .detail-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .back-btn{
+    width:26px;height:26px;flex:none;border:1px solid transparent;background:transparent;border-radius:5px;
+    color:var(--text-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.14s
+  }
+  .back-btn:hover{background:#f2f3f7;border-color:#e3e6ee;color:var(--text)}
+  .detail-title{
+    font-size:17px;font-weight:650;letter-spacing:.2px;margin:0;color:var(--text);
+    word-break:break-all;line-height:1.35
+  }
+
+  /* ---------- 基本信息卡 ---------- */
+  .info-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:0;margin-bottom:14px;overflow:hidden}
+  .info-card-title{
+    padding:10px 16px;font-size:12.5px;font-weight:600;color:var(--text-2);
+    background:#fafbfc;border-bottom:1px solid var(--line-2)
+  }
+  .info-grid{display:flex;align-items:center;gap:28px;padding:14px 16px;flex-wrap:wrap}
+  .info-item{display:flex;align-items:center;gap:8px;min-width:0}
+  .info-k{color:var(--text-3);font-size:12px;flex:none}
+  .info-v{color:var(--text);font-size:12.5px;word-break:break-all}
+  .info-edit{
+    margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;
+    border:1px solid #dcdfe8;background:#fff;border-radius:5px;color:var(--text-2);
+    font-size:12px;cursor:pointer;transition:.14s
+  }
+  .info-edit:hover{border-color:#c4c9d6;background:#fafbfd;color:var(--text)}
+
+  /* 弹窗内固定的上级 SKU 展示 */
+  .fixed-sku{
+    display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;
+    background:#f7f8fb;border:1px solid #eceef4;border-radius:6px
+  }
+  .fixed-sku .sk-code{color:var(--text)}
+
+  /* ---------- Tabs ---------- */
+  .tabs{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line);margin-bottom:0;flex-wrap:wrap}
+  .tab{
+    position:relative;border:0;background:transparent;padding:9px 14px;font-size:13px;color:var(--text-2);
+    cursor:pointer;white-space:nowrap;transition:.14s;border-radius:5px 5px 0 0
+  }
+  .tab:hover{color:var(--text);background:#fafbfc}
+  .tab.active{color:var(--purple);font-weight:600}
+  .tab.active::after{
+    content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;
+    background:var(--purple);border-radius:2px 2px 0 0
+  }
+
+  /* ---------- Tab 面板 ---------- */
+  .tab-panel{padding-top:14px}
+  .panel-head{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line-2)
+  }
+  .panel-title{font-size:13px;font-weight:600;color:var(--text);flex:none}
+  .panel-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
   .btn{
     height:32px;padding:0 13px;border-radius:6px;border:1px solid #dcdfe8;background:#fff;color:var(--text);
     cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -466,89 +524,119 @@
 
     <div class="content">
 
-      <!-- ========== 1. 标题 ========== -->
-      <div class="page-head">
-        <h1 class="page-title">SKU 构成</h1>
+      <!-- ========== SKU 详情页头部 ========== -->
+      <div class="detail-head">
+        <button class="back-btn" id="btnBackSku" title="返回">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h1 class="detail-title" id="detailSkuCode">—</h1>
+        <span class="def-tag d-faas" id="detailDefTag">—</span>
       </div>
 
-      <!-- ========== 2. 新增构成 + 筛选器 ========== -->
-      <div class="toolbar">
-        <button class="btn primary" id="btnAdd">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          新增构成
-        </button>
-
-        <div class="filters">
-          <div class="fchip">
-            <span class="fi"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2.6 4h10.8M2.6 8h7.2M2.6 12h4.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-            <span class="fl">sku-definition</span>
-            <select id="fDef"><option value="">全部</option></select>
-            <span class="chev"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M4 6.2L8 10.2 12 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <!-- ========== 基本信息 ========== -->
+      <div class="info-card">
+        <div class="info-card-title">基本信息</div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-k">商品类型</span>
+            <span class="info-v" id="infoDef">—</span>
           </div>
-
-          <div class="fchip">
-            <span class="fi"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L13.6 13.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
-            <span class="fl">上级 SKU</span>
-            <input id="fParentSku" placeholder="搜索上级 ID 或 Code" />
+          <div class="info-item">
+            <span class="info-k">商品 Code</span>
+            <span class="info-v mono" id="infoCode">—</span>
           </div>
-
-          <div class="fchip">
-            <span class="fi"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L13.6 13.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
-            <span class="fl">下级 SKU</span>
-            <input id="fChildSku" placeholder="搜索下级 ID 或 Code" />
+          <div class="info-item">
+            <span class="info-k">商品名称</span>
+            <span class="info-v" id="infoName">—</span>
           </div>
-
-          <div class="fchip">
-            <span class="fi"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 4.6h10M3 8h10M3 11.4h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-            <span class="fl">作用</span>
-            <select id="fRole"><option value="">全部</option></select>
-            <span class="chev"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M4 6.2L8 10.2 12 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-
-          <button class="btn ghost sm" id="resetFilters">
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M13 8a5 5 0 11-1.6-3.7M13 2.6v2.8h-2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            重置
+          <button class="info-edit" id="btnEditInfo">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M11.1 2.5l2.4 2.4-8.2 8.2-3.1.7.7-3.1 8.2-8.2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            编辑
           </button>
         </div>
-
       </div>
 
-      <!-- ========== 3 + 4. 列名行 + 数据行 ========== -->
-      <div class="card">
-        <div id="tableView">
+      <!-- ========== Tabs ========== -->
+      <div class="tabs" id="detailTabs">
+        <button class="tab" data-tab="space">售卖空间</button>
+        <button class="tab" data-tab="unit">售卖单元</button>
+        <button class="tab" data-tab="plan">售卖计划</button>
+        <button class="tab" data-tab="price">定价计划</button>
+        <button class="tab active" data-tab="bom">商品构成</button>
+        <button class="tab" data-tab="coef">折算系数配置</button>
+        <button class="tab" data-tab="slo">SLO 赔付规则配置</button>
+      </div>
+
+      <!-- ========== Tab 面板 ========== -->
+      <div class="tab-panel" id="panelBom">
+        <div class="card">
+          <div class="panel-head">
+            <div class="panel-title">SKU 构成</div>
+            <div class="panel-actions">
+              <div class="filters">
+                <div class="fchip">
+                  <span class="fi"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L13.6 13.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                  <span class="fl">下级 SKU</span>
+                  <input id="fChildSku" placeholder="搜索下级 ID 或 Code" />
+                </div>
+                <div class="fchip">
+                  <span class="fi"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 4.6h10M3 8h10M3 11.4h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+                  <span class="fl">作用</span>
+                  <select id="fRole"><option value="">全部</option></select>
+                  <span class="chev"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M4 6.2L8 10.2 12 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+                <button class="btn ghost sm" id="resetFilters">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M13 8a5 5 0 11-1.6-3.7M13 2.6v2.8h-2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  重置
+                </button>
+              </div>
+              <button class="btn primary sm" id="btnAdd">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                新增构成
+              </button>
+            </div>
+          </div>
+
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th style="width:150px">上级 sku-definition</th>
-                  <th style="width:72px" class="sortable" id="thParentId"><span class="th-in">上级 SKU ID <span class="caret">↕</span></span></th>
-                  <th style="width:172px">上级 SKU Code</th>
-                  <th style="width:72px" class="sortable" id="thChildId"><span class="th-in">下级 SKU ID <span class="caret">↕</span></span></th>
-                  <th style="width:168px">下级 SKU Code</th>
-                  <th style="width:78px">作用</th>
-                  <th style="width:52px">数量</th>
-                  <th style="width:124px" class="sortable" id="thCreated"><span class="th-in">创建时间 <span class="caret">↕</span></span></th>
-                  <th style="width:124px" class="sortable" id="thUpdated"><span class="th-in">更新时间 <span class="caret">↕</span></span></th>
-                  <th style="width:86px;text-align:right">操作</th>
+                  <th style="width:96px" class="sortable" id="thChildId"><span class="th-in">下级 SKU ID <span class="caret">↕</span></span></th>
+                  <th style="width:210px">下级 SKU Code</th>
+                  <th style="width:110px">作用</th>
+                  <th style="width:76px">数量</th>
+                  <th style="width:150px" class="sortable" id="thCreated"><span class="th-in">创建时间 <span class="caret">↕</span></span></th>
+                  <th style="width:150px" class="sortable" id="thUpdated"><span class="th-in">更新时间 <span class="caret">↕</span></span></th>
+                  <th style="width:104px;text-align:right">操作</th>
                 </tr>
               </thead>
               <tbody id="tbody"></tbody>
             </table>
           </div>
-        </div>
 
-        <div class="card-foot">
-          <div class="page-size">
-            每页
-            <select id="pageSizeSel">
-              <option value="10">10</option>
-              <option value="20" selected>20</option>
-              <option value="50">50</option>
-              <option value="200">200</option>
-            </select>
-            条
+          <div class="card-foot">
+            <div class="page-size">
+              每页
+              <select id="pageSizeSel">
+                <option value="10">10</option>
+                <option value="20" selected>20</option>
+                <option value="50">50</option>
+                <option value="200">200</option>
+              </select>
+              条
+            </div>
+            <div class="pager" id="pager"></div>
           </div>
-          <div class="pager" id="pager"></div>
+        </div>
+      </div>
+
+      <!-- 其他 Tab 的占位 -->
+      <div class="tab-panel" id="panelOther" style="display:none">
+        <div class="card">
+          <div class="empty">
+            <div class="big">该模块不在本次交付范围</div>
+            <div>本原型聚焦「商品构成」Tab 的创建 / 编辑 / 删除</div>
+          </div>
         </div>
       </div>
 
@@ -568,19 +656,12 @@
     <div class="modal-body">
 
       <div class="form-item full" id="fi-parentSku">
-        <label>上级 SKU <span class="req">*</span></label>
-        <div class="sk-picker" id="pickParent">
-          <div class="sk-selected" id="selParent" hidden>
-            <span class="sk-id" id="selParentId"></span>
-            <span class="sk-code" id="selParentCode"></span>
-            <button type="button" class="sk-change" id="chgParent">更换</button>
-          </div>
-          <div class="sk-search" id="searchParent">
-            <input id="inParentSearch" placeholder="搜索 SKU ID 或 Code，如 15380 / nvidia.h200" autocomplete="off" />
-            <div class="sk-pop" id="popParent" hidden></div>
-          </div>
+        <label>上级 SKU</label>
+        <div class="fixed-sku">
+          <span class="sk-id" id="fixParentId">—</span>
+          <span class="sk-code" id="fixParentCode">—</span>
         </div>
-        <div class="hint">ID 与 Code 是同一个 SKU 的两种属性，选中即同时确定</div>
+        <div class="hint">上级固定为当前 SKU，不可更换</div>
       </div>
 
       <div class="form-item full" id="fi-childSku">
@@ -748,12 +829,33 @@
     rows: [],
     page: 1,
     pageSize: 20,
-    sortKey: "updated",   // updated | created | parentId | childId
+    currentSkuId: null,   // 详情页当前 SKU
+    sortKey: "updated",   // updated | created | childId
     sortDir: -1,          // 1 升序 / -1 降序，默认更新时间逆序
+    sortExplicit: false,  // 用户是否显式点过表头（区分「默认逆序」与「显式选降序」）
     editingId: null
   };
 
-  var filters = { def: "", parentSku: "", childSku: "", role: "" };
+  var filters = { childSku: "", role: "" };
+
+  // 详情页当前 SKU。只做示例页，启动时按固定规则挑一个「有下级构成」的上级 SKU
+  function currentSku(){
+    var id = state.currentSkuId;
+    if (!id) return null;
+    var rec = state.rows.filter(function(r){ return r.parentSkuId === id; })[0];
+    if (!rec) return null;
+    return { id: id, code: rec.parentSkuName };
+  }
+  function pickInitialSku(){
+    // 优先选下级数量最多的上级 SKU，这样示例页一进去就有内容可看
+    var cnt = {}, code = {};
+    state.rows.forEach(function(r){
+      cnt[r.parentSkuId] = (cnt[r.parentSkuId] || 0) + 1;
+      if (!code[r.parentSkuId]) code[r.parentSkuId] = r.parentSkuName;
+    });
+    var best = Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; })[0];
+    return best || null;
+  }
 
   function save(){
     try { localStorage.setItem(KEY, JSON.stringify(state.rows)); } catch(e){}
@@ -877,16 +979,10 @@
 
   /* ================= 筛选 ================= */
   function currentRows(){
-    var pq = filters.parentSku.trim().toLowerCase();
     var cq = filters.childSku.trim().toLowerCase();
+    var cur = currentSku();   // 当前详情页 SKU，构成列表只展示「以它为上级」的记录
     var rows = state.rows.filter(function(r){
-      // sku-definition 是上级 SKU 自身的属性，按上级 SKU ID 派生值匹配
-      if (filters.def && defOf(r.parentSkuId) !== filters.def) return false;
-      // 上下级各自独立搜索：上级框只匹配上级的 ID / Code，下级框只匹配下级
-      if (pq){
-        var ph = (r.parentSkuId + " " + r.parentSkuName).toLowerCase();
-        if (ph.indexOf(pq) < 0) return false;
-      }
+      if (!cur || r.parentSkuId !== cur.id) return false;
       if (cq){
         var ch = (r.childSkuId + " " + r.childSkuName).toLowerCase();
         if (ch.indexOf(cq) < 0) return false;
@@ -901,7 +997,6 @@
       var t = 0;
       if (key === "updated")      t = (a.updatedAt || 0) - (b.updatedAt || 0);
       else if (key === "created") t = (a.createdAt || 0) - (b.createdAt || 0);
-      else if (key === "parentId") t = cmpNum(a.parentSkuId, b.parentSkuId);
       else if (key === "childId")  t = cmpNum(a.childSkuId, b.childSkuId);
       if (t) return t * dir;
       // 同值时的稳定次序：上级 ID → 下级 ID，始终升序
@@ -920,20 +1015,10 @@
   }
 
   // 弹窗内的作用下拉只在启动时构建一次，避免渲染时把正在编辑的选中值重置
-  function initDefOptions(){
-    $("#fDef").innerHTML = '<option value="">全部</option>' + DEFS.map(function(d){
-      return '<option value="' + esc(d) + '">' + esc(d) + '</option>';
-    }).join("");
-  }
-
   function initRoleOptions(){
     $("#inRole").innerHTML = ROLES.map(function(r){
       return '<option value="' + r + '">' + r + '</option>';
     }).join("");
-  }
-
-  function renderStats(){
-    // 标题旁的汇总统计已按需求移除，条数统一在分页区展示
   }
 
   /* ================= 表格 ================= */
@@ -962,18 +1047,14 @@
     var tb = $("#tbody");
 
     if (!pageRows.length){
-      tb.innerHTML = '<tr><td colspan="10"><div class="empty">' +
+      tb.innerHTML = '<tr><td colspan="7"><div class="empty">' +
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="26" rx="4" stroke="#ccd1dc" stroke-width="2"/><path d="M8 20h32M18 12v8M30 12v8" stroke="#ccd1dc" stroke-width="2"/></svg>' +
-        '<div class="big">没有匹配的构成关系</div>' +
-        '<div>调整筛选条件，或点左上角「新增构成」加一条</div></div></td></tr>';
+        '<div class="big">该 SKU 暂无商品构成</div>' +
+        '<div>点右上角「新增构成」添加一条</div></div></td></tr>';
     } else {
       var html = "";
       pageRows.forEach(function(r, i){
-        var newGroup = (i === 0) || (pageRows[i - 1].parentSkuId !== r.parentSkuId);
-        html += '<tr class="' + (newGroup && i > 0 ? "group-start" : "") + '" data-id="' + r.id + '">';
-        html += '<td>' + defCell(defOf(r.parentSkuId)) + '</td>';
-        html += '<td>' + idCell(r.parentSkuId) + '</td>';
-        html += '<td>' + codeCell(r.parentSkuName, r.parentSkuId) + '</td>';
+        html += '<tr data-id="' + r.id + '">';
         html += '<td>' + idCell(r.childSkuId) + '</td>';
         html += '<td>' + codeCell(r.childSkuName, r.childSkuId) + '</td>';
         html += '<td><span class="role ' + roleClass(r.role) + '">' + esc(r.role) + '</span></td>';
@@ -1016,35 +1097,62 @@
     $("#pager").innerHTML = parts.join("");
   }
 
+  // 渲染详情页头部与基本信息（当前 SKU）
+  function renderDetail(){
+    var cur = currentSku();
+    if (!cur){
+      $("#detailSkuCode").textContent = "—";
+      $("#detailDefTag").textContent = "—";
+      $("#infoDef").textContent = "—";
+      $("#infoCode").textContent = "—";
+      $("#infoName").textContent = "—";
+      return;
+    }
+    var def = defOf(cur.id);
+
+    // 标题与类型标签
+    $("#detailSkuCode").textContent = cur.code;
+    var tag = $("#detailDefTag");
+    tag.textContent = def;
+    tag.className = "def-tag " + (def.indexOf("faas") === 0 ? "d-faas" : (def.indexOf("maas") === 0 ? "d-maas" : "d-sf"));
+
+    // 基本信息
+    $("#infoDef").textContent = def;
+    $("#infoCode").textContent = cur.code;
+    $("#infoName").textContent = cur.code;
+    $("#infoCode").title = cur.id;
+  }
+
   function render(){
+    renderDetail();
     renderFilterOptions();
-    renderStats();
     renderTable();
   }
 
   /* ================= SKU 选择器 ================= */
   // 每个 picker 的选中值都是一个完整对象 { id, name }，不存在只选一半的状态
-  var picked = { parent: null, child: null };
+  var picked = { child: null };
 
-  function pickerRefs(side){
-    var cap = side === "parent" ? "Parent" : "Child";
+  // 只剩「下级」选择器；上级固定为当前详情页 SKU
+  function pickerRefs(){
     return {
-      root:    $("#pick" + cap),
-      selBox:  $("#sel" + cap),
-      selId:   $("#sel" + cap + "Id"),
-      selCode: $("#sel" + cap + "Code"),
-      search:  $("#search" + cap),
-      input:   $("#in" + cap + "Search"),
-      pop:     $("#pop" + cap)
+      root:   $("#pickChild"),
+      selBox: $("#selChild"),
+      selId:  $("#selChildId"),
+      selCode:$("#selChildCode"),
+      search: $("#searchChild"),
+      input:  $("#inChildSearch"),
+      pop:    $("#popChild")
     };
   }
 
-  function paintPicker(side){
-    var ref = pickerRefs(side);
-    var s = picked[side];
-    if (s){
-      ref.selId.textContent = s.id;
-      ref.selCode.textContent = s.code;
+  // 已选态 / 搜索态切换（只针对下级）
+  function paintPicker(){
+    var ref = pickerRefs();
+    var c = picked.child;
+    if (c){
+      ref.selId.textContent = c.id;
+      ref.selCode.textContent = c.code;
       ref.selBox.hidden = false;
       ref.search.hidden = true;
       ref.pop.hidden = true;
@@ -1054,13 +1162,16 @@
     }
   }
 
-  function paintPop(side, q){
-    var ref = pickerRefs(side);
+  function paintPop(q){
+    var ref = pickerRefs();
+    var cur = currentSku();
     var cat = skuCatalog();
     var k = String(q || "").trim().toLowerCase();
     var hits = k ? cat.filter(function(o){
       return o.id.toLowerCase().indexOf(k) >= 0 || o.code.toLowerCase().indexOf(k) >= 0;
     }) : cat;
+    // 下级不能是当前 SKU 自己
+    if (cur) hits = hits.filter(function(o){ return o.id !== cur.id; });
     hits = hits.slice(0, 80);
 
     var html = hits.map(function(o){
@@ -1082,24 +1193,24 @@
     ref.pop.hidden = false;
   }
 
-  function bindPicker(side){
-    var ref = pickerRefs(side);
+  function bindPicker(){
+    var ref = pickerRefs();
 
-    ref.input.addEventListener("input", function(){ paintPop(side, this.value); });
+    ref.input.addEventListener("input", function(){ paintPop(this.value); });
     // 聚焦不自动展开，避免遮挡下方字段；点击输入框时才展开全量列表
-    ref.input.addEventListener("click", function(){ paintPop(side, this.value); });
+    ref.input.addEventListener("click", function(){ paintPop(this.value); });
 
     ref.input.addEventListener("keydown", function(e){
       if (e.key === "Enter"){
         e.preventDefault();
         var first = ref.pop.querySelector(".sk-opt");
         if (first){
-          picked[side] = {
+          picked.child = {
             id: first.getAttribute("data-opt-id"),
             code: first.getAttribute("data-opt-code")
           };
-          $("#fi-" + side + "Sku").classList.remove("error");
-          paintPicker(side);
+          $("#fi-childSku").classList.remove("error");
+          paintPicker();
         }
       }
     });
@@ -1107,12 +1218,12 @@
     ref.pop.addEventListener("click", function(e){
       var opt = e.target.closest(".sk-opt");
       if (opt){
-        picked[side] = {
+        picked.child = {
           id: opt.getAttribute("data-opt-id"),
           code: opt.getAttribute("data-opt-code")
         };
-        $("#fi-" + side + "Sku").classList.remove("error");
-        paintPicker(side);
+        $("#fi-childSku").classList.remove("error");
+        paintPicker();
         return;
       }
       var addBtn = e.target.closest(".do-new");
@@ -1139,20 +1250,19 @@
           toast("该 ID 或 Code 已被占用，请直接从列表中选择", "err");
           return;
         }
-        picked[side] = { id: nid, code: code };
-        $("#fi-" + side + "Sku").classList.remove("error");
-        paintPicker(side);
+        picked.child = { id: nid, code: code };
+        $("#fi-childSku").classList.remove("error");
+        paintPicker();
         toast("已创建 SKU " + nid + " · " + code, "ok");
       }
     });
 
     // 更换：清空，回到搜索态
-    var chg = side === "parent" ? $("#chgParent") : $("#chgChild");
-    chg.addEventListener("click", function(){
-      picked[side] = null;
-      paintPicker(side);
+    $("#chgChild").addEventListener("click", function(){
+      picked.child = null;
+      paintPicker();
       ref.input.value = "";
-      paintPop(side, "");
+      paintPop("");
       ref.input.focus();
     });
   }
@@ -1168,45 +1278,46 @@
   }
 
   function openEdit(id){
+    var cur = currentSku();
+    if (!cur){ toast("当前没有可用的 SKU", "err"); return; }
+
     state.editingId = id || null;
     clearFormErrors();
 
+    // 上级永远是当前详情页 SKU，新增与编辑都不允许改
+    $("#fixParentId").textContent = cur.id;
+    $("#fixParentCode").textContent = cur.code;
+
     var ro = !!id;
-    $("#pickParent").classList.toggle("readonly", ro);
     $("#pickChild").classList.toggle("readonly", ro);
 
     if (id){
       var r = state.rows.filter(function(x){ return x.id === id; })[0];
       if (!r) return;
       $("#editTitle").textContent = "编辑 SKU 构成";
-      $("#editSub").textContent = "只能修改「作用」与「数量」；SKU 是既有对象，不可替换。";
-      picked.parent = { id: r.parentSkuId, code: r.parentSkuName };
-      picked.child  = { id: r.childSkuId,  code: r.childSkuName  };
+      $("#editSub").textContent = "只能修改「作用」与「数量」；下级 SKU 不可替换。";
+      picked.child = { id: r.childSkuId, code: r.childSkuName };
       $("#inRole").value = r.role;
       $("#inQty").value = r.qty;
     } else {
       $("#editTitle").textContent = "新增 SKU 构成";
-      $("#editSub").textContent = "搜索 SKU ID 或 Code，选中后该 SKU 的 ID 与 Code 会一并带入。";
-      picked.parent = null;
+      $("#editSub").textContent = "为当前 SKU 添加一个下级：搜索下级 SKU 的 ID 或 Code，并指定作用与数量。";
       picked.child = null;
-      $("#inParentSearch").value = "";
       $("#inChildSearch").value = "";
       $("#inRole").value = "gpu";
       $("#inQty").value = 1;
     }
-    paintPicker("parent");
-    paintPicker("child");
+    paintPicker();
 
     $("#editOverlay").classList.add("show");
     setTimeout(function(){
       if (ro) $("#inRole").focus();
-      else $("#inParentSearch").focus();
+      else $("#inChildSearch").focus();
     }, 40);
   }
 
   function closeEdit(){
     $("#editOverlay").classList.remove("show");
-    $("#popParent").hidden = true;
     $("#popChild").hidden = true;
     state.editingId = null;
   }
@@ -1220,14 +1331,15 @@
 
   function saveEdit(){
     clearFormErrors();
-    var p = picked.parent;
+    var cur = currentSku();
+    var p = cur ? { id: cur.id, code: cur.code } : null;   // 上级固定为当前 SKU
     var c = picked.child;
     var role = $("#inRole").value;
     var qtyRaw = $("#inQty").value;
     var qty = Number(qtyRaw);
     var bad = false;
 
-    if (!p){ setErr("fi-parentSku"); bad = true; }
+    if (!p){ toast("当前 SKU 无效，无法新增构成", "err"); return; }
     if (!c){ setErr("fi-childSku"); bad = true; }
     if (!role){ setErr("fi-role"); bad = true; }
     if (!qtyRaw || !isFinite(qty) || qty <= 0 || Math.floor(qty) !== qty){ setErr("fi-qty"); bad = true; }
@@ -1331,7 +1443,15 @@
 
     $$("[data-nav]").forEach(function(item){
       item.addEventListener("click", function(){
-        if (item.getAttribute("data-nav") === "SKU 构成") return;
+        var label = item.getAttribute("data-nav");
+        // 「SKU 构成」进详情页商品构成 Tab；其余菜单仍为原型占位
+        if (label === "SKU 构成"){
+          $$("[data-nav]").forEach(function(x){ x.classList.remove("active"); });
+          item.classList.add("active");
+          switchTab("bom");
+          toast("已打开当前 SKU 的商品构成", "ok");
+          return;
+        }
         toast("「" + item.getAttribute("data-nav") + "」页面不在本次交付范围内", "err");
       });
     });
@@ -1340,8 +1460,19 @@
   }
 
   // 是否处于「用户显式选择」的排序状态；默认（更新时间逆序）不标箭头
-  function isCustomSort(){ return !(state.sortKey === "updated" && state.sortDir === -1); }
-  var SORT_TH = { parentId: "#thParentId", childId: "#thChildId", created: "#thCreated", updated: "#thUpdated" };
+  function isCustomSort(){ return state.sortExplicit; }
+  var SORT_TH = { childId: "#thChildId", created: "#thCreated", updated: "#thUpdated" };
+
+  // Tab 切换：仅「商品构成」有内容，其余为占位
+  // 放在外层作用域，供侧边栏「SKU 构成」导航复用
+  function switchTab(key){
+    $$("#detailTabs .tab").forEach(function(t){
+      t.classList.toggle("active", t.getAttribute("data-tab") === key);
+    });
+    var isBom = key === "bom";
+    $("#panelBom").style.display = isBom ? "" : "none";
+    $("#panelOther").style.display = isBom ? "none" : "";
+  }
   function paintSortMarks(){
     $$("thead th.sortable").forEach(function(th){
       var active = isCustomSort() && th.id === SORT_TH[state.sortKey].slice(1);
@@ -1353,24 +1484,12 @@
 
   /* ================= 事件 ================= */
   function bind(){
-    // 上下级 SKU 各自独立的搜索框，互不影响
-    var tP;
-    $("#fParentSku").addEventListener("input", function(e){
-      clearTimeout(tP);
-      var v = e.target.value;
-      tP = setTimeout(function(){ filters.parentSku = v; state.page = 1; render(); }, 160);
-    });
+    // 下级 SKU 搜索（上级固定为当前详情页 SKU，无需搜索）
     var tC;
     $("#fChildSku").addEventListener("input", function(e){
       clearTimeout(tC);
       var v = e.target.value;
       tC = setTimeout(function(){ filters.childSku = v; state.page = 1; render(); }, 160);
-    });
-
-    $("#fDef").addEventListener("change", function(e){
-      filters.def = e.target.value;
-      state.page = 1;
-      render();
     });
 
     $("#fRole").addEventListener("change", function(e){
@@ -1380,12 +1499,8 @@
     });
 
     $("#resetFilters").addEventListener("click", function(){
-      filters.def = "";
-      filters.parentSku = "";
       filters.childSku = "";
       filters.role = "";
-      $("#fDef").value = "";
-      $("#fParentSku").value = "";
       $("#fChildSku").value = "";
       $("#fRole").value = "";
       state.page = 1;
@@ -1402,27 +1517,25 @@
         var active = isCustomSort() && state.sortKey === key;
         if (active){
           if (state.sortDir === 1) state.sortDir = -1;
-          else { state.sortKey = "updated"; state.sortDir = -1; }
+          else { state.sortKey = "updated"; state.sortDir = -1; state.sortExplicit = false; }
         } else {
           state.sortKey = key;
           state.sortDir = 1;
+          state.sortExplicit = true;
         }
         state.page = 1;
         paintSortMarks();
         render();
       });
     }
-    bindSort("#thParentId", "parentId");
     bindSort("#thChildId", "childId");
     bindSort("#thCreated", "created");
     bindSort("#thUpdated", "updated");
 
     document.addEventListener("click", function(e){
       // 点击选择器外部时收起下拉
-      ["parent", "child"].forEach(function(side){
-        var ref = pickerRefs(side);
-        if (!ref.pop.hidden && !ref.root.contains(e.target)) ref.pop.hidden = true;
-      });
+      var ref0 = pickerRefs();
+      if (!ref0.pop.hidden && !ref0.root.contains(e.target)) ref0.pop.hidden = true;
 
       var actBtn = e.target.closest("[data-act]");
       if (actBtn){
@@ -1492,8 +1605,18 @@
       });
     });
 
-    bindPicker("parent");
-    bindPicker("child");
+    $$("#detailTabs .tab").forEach(function(t){
+      t.addEventListener("click", function(){ switchTab(t.getAttribute("data-tab")); });
+    });
+
+    $("#btnBackSku").addEventListener("click", function(){
+      toast("原型仅演示单个 SKU 详情页，返回列表不在本次范围", "ok");
+    });
+    $("#btnEditInfo").addEventListener("click", function(){
+      toast("基本信息编辑不在本次交付范围", "ok");
+    });
+
+    bindPicker();
 
     $("#btnCancelConfirm").addEventListener("click", closeConfirm);
     $("#confirmOverlay").addEventListener("click", function(e){
@@ -1507,9 +1630,7 @@
 
     document.addEventListener("keydown", function(e){
       if (e.key === "Escape"){
-        var anyPop = !$("#popParent").hidden || !$("#popChild").hidden;
-        if (anyPop){
-          $("#popParent").hidden = true;
+        if (!$("#popChild").hidden){
           $("#popChild").hidden = true;
           return;
         }
@@ -1524,7 +1645,7 @@
   /* ================= 启动 ================= */
   var saved = load();
   state.rows = (saved && saved.length) ? saved : seedData();
-  initDefOptions();
+  state.currentSkuId = pickInitialSku();
   initRoleOptions();
   bind();
   render();
